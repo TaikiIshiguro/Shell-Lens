@@ -41,5 +41,16 @@ npm run dist
 |--|--|
 | `npm run build` | `src/` を `dist/` にビルド |
 | `npm run typecheck` | 型チェック |
+| `npm run licenses` | サードパーティーライセンス一覧（`THIRD_PARTY_LICENSES.txt`）を作り直す |
 | `npm start` | ビルドして起動 |
-| `npm run dist` | 型チェック・ビルドし、単体 EXE を作成 |
+| `npm run dist` | 型チェック・ライセンス一覧の更新・ビルドを行い、単体 EXE を作成 |
+
+## ライセンス
+
+Shell-Lens は [MIT License](LICENSE) で公開しています。
+
+Shell-Lens が使用しているサードパーティーのソフトウェア（Electron、ssh2、xterm.js、CodeMirror など）のライセンスは、
+[THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) に全文を記載しています。
+Electron に含まれる Chromium などのライセンスは、Electron が配布物に同梱する `LICENSES.chromium.html` に記載されています。
+
+依存ライブラリを追加・更新した場合は `npm run licenses` で一覧を作り直してください（`npm run dist` でも自動で更新されます）。

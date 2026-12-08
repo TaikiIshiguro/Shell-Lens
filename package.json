@@ -6,12 +6,13 @@
   "main": "dist/main/main.js",
   "private": true,
   "author": "Taiki Ishiguro",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
+    "licenses": "node scripts/third-party-licenses.mjs",
     "start": "npm run build && electron .",
-    "dist": "npm run typecheck && npm run build && electron-builder --win portable --x64"
+    "dist": "npm run typecheck && npm run licenses && npm run build && electron-builder --win portable --x64"
   },
   "build": {
     "appId": "com.shell-lens.app",
@@ -19,7 +20,9 @@
     "npmRebuild": false,
     "files": [
       "dist/**/*",
-      "package.json"
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY_LICENSES.txt"
     ],
     "directories": {
       "output": "release"
